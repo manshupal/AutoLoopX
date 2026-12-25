@@ -3,55 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoLoopX Ultra - Upload & Stream Studio</title>
+  <title>AutoLoopX Omni - Universal Upload & Live Relay</title>
   <style>
     :root {
-      --bg: #070a10;
-      --card: #101622;
-      --panel: #0a0f18;
-      --line: #233048;
-      --txt: #eef4ff;
-      --mut: #8fa0bf;
+      --bg: #060911;
+      --card: #0f1624;
+      --panel: #090e18;
+      --line: #22304d;
+      --txt: #f1f6ff;
+      --mut: #8fa2c4;
       --ok: #22c55e;
       --blu: #3b82f6;
       --vio: #8b5cf6;
+      --amb: #f59e0b;
       --red: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      background: radial-gradient(circle at top, #15223b 0%, var(--bg) 60%);
+      background: radial-gradient(circle at top, #172746 0%, var(--bg) 62%);
       color: var(--txt);
       min-height: 100vh;
       padding: 16px;
       display: flex;
       justify-content: center;
     }
-    .wrap {
+    .grid {
       width: 100%;
-      max-width: 1060px;
+      max-width: 1120px;
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.22fr 0.78fr;
       gap: 16px;
     }
-    @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.55);
     }
-    .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .brand { font-size: 1.22rem; font-weight: 800; color: #4ade80; }
+    .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .title { font-size: 1.24rem; font-weight: 800; color: #4ade80; }
     .pill {
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
       background: rgba(34,197,94,0.14);
@@ -59,47 +54,42 @@
       color: #86efac;
     }
     .drop {
-      border: 2px dashed #33486e;
+      border: 2px dashed #354d7a;
       border-radius: 14px;
-      padding: 18px;
+      padding: 16px;
       text-align: center;
-      background: rgba(10,15,24,0.75);
+      background: rgba(9,14,24,0.8);
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .drop.drag { border-color: #4ade80; background: rgba(34,197,94,0.08); }
-    .drop p { font-size: 0.9rem; color: var(--txt); font-weight: 600; }
-    .drop small { display: block; margin-top: 5px; font-size: 0.76rem; color: var(--mut); }
-    .progress {
+    .drop.drag { border-color: #4ade80; background: rgba(34,197,94,0.09); }
+    .drop p { font-size: 0.92rem; font-weight: 700; }
+    .drop small { display: block; margin-top: 4px; font-size: 0.76rem; color: var(--mut); }
+    .meter {
       margin-top: 10px;
       height: 8px;
-      background: #070b12;
+      background: #060911;
       border-radius: 999px;
       overflow: hidden;
       border: 1px solid var(--line);
     }
-    .bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blu), var(--ok)); transition: width 0.12s linear; }
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 540px) { .grid2 { grid-template-columns: 1fr; } }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--vio), var(--blu), var(--ok)); transition: width 0.14s linear; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 600px) { .g2, .g3 { grid-template-columns: 1fr; } }
     label { display: block; font-size: 0.78rem; color: var(--mut); margin-top: 10px; margin-bottom: 4px; }
-    input, select {
+    input, select, textarea {
       width: 100%;
       background: var(--panel);
       color: var(--txt);
       border: 1px solid var(--line);
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       outline: none;
     }
-    input:focus, select:focus { border-color: #4ade80; }
-    .actions {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 14px;
-    }
-    @media (max-width: 600px) { .actions { grid-template-columns: 1fr 1fr; } }
+    input:focus, select:focus, textarea:focus { border-color: #4ade80; }
+    .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr 1fr; } }
     button {
       border: 0;
       border-radius: 10px;
@@ -112,10 +102,10 @@
     .b-go { background: var(--ok); color: #05220e; }
     .b-ws { background: var(--vio); color: #fff; }
     .b-no { background: var(--red); color: #fff; }
-    .b-sub { background: #1a2438; color: var(--txt); border: 1px solid var(--line); }
-    .tabs { display: flex; gap: 6px; margin-top: 14px; }
-    .tab { flex: 1; padding: 8px; font-size: 0.78rem; background: var(--panel); color: var(--mut); border: 1px solid var(--line); }
-    .tab.on { background: #1b2a46; color: #fff; border-color: #60a5fa; }
+    .b-sub { background: #172238; color: var(--txt); border: 1px solid var(--line); }
+    .tabs { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+    .tab { flex: 1; min-width: 100px; padding: 8px; font-size: 0.78rem; background: var(--panel); color: var(--mut); border: 1px solid var(--line); }
+    .tab.on { background: #1b2d4d; color: #fff; border-color: #60a5fa; }
     .code {
       margin-top: 8px;
       background: var(--panel);
@@ -123,44 +113,44 @@
       border-radius: 12px;
       padding: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       line-height: 1.45;
       color: #93c5fd;
-      max-height: 205px;
+      max-height: 220px;
       overflow: auto;
       white-space: pre-wrap;
       word-break: break-all;
     }
     .logs {
       margin-top: 10px;
-      background: #06090f;
+      background: #05080f;
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 10px;
       font-family: ui-monospace, monospace;
       font-size: 0.72rem;
       color: #86efac;
-      height: 122px;
+      height: 130px;
       overflow: auto;
     }
     .stage-wrap {
       display: flex;
       justify-content: center;
       align-items: center;
-      background: #05070c;
+      background: #05070d;
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 12px;
-      min-height: 440px;
+      min-height: 450px;
     }
     .stage {
-      width: 260px;
+      width: 264px;
       aspect-ratio: 9 / 16;
       background: #000;
       border-radius: 14px;
       overflow: hidden;
       position: relative;
-      border: 1px solid #2b3b58;
+      border: 1px solid #2b3f63;
     }
     .stage.w16 { width: 100%; aspect-ratio: 16 / 9; }
     .stage video, .stage canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -178,7 +168,7 @@
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 6px;
-      background: rgba(0,0,0,0.72);
+      background: rgba(0,0,0,0.75);
       color: #fff;
       border: 1px solid rgba(255,255,255,0.16);
     }
@@ -190,7 +180,7 @@
       right: 10px;
       display: flex;
       justify-content: space-between;
-      background: rgba(0,0,0,0.72);
+      background: rgba(0,0,0,0.75);
       padding: 6px 9px;
       border-radius: 8px;
       font-size: 0.7rem;
@@ -208,86 +198,92 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="grid">
     <div class="card">
-      <div class="top">
-        <div class="brand">AutoLoopX Ultra</div>
-        <div class="pill" id="statusPill">NO-LOGIN READY</div>
+      <div class="head">
+        <div class="title">AutoLoopX Omni</div>
+        <div class="pill" id="topPill">MULTI-SOURCE READY</div>
       </div>
 
       <div class="drop" id="dropZone" onclick="document.getElementById('fileInput').click()">
-        <p>1. वीडियो सेलेक्ट या ड्रैग करें (बिना लॉगिन अपलोड)</p>
-        <small id="fileInfo">MP4, MOV, WebM समर्थित · लोकल + रिले अपलोड तैयार</small>
+        <p>1. वीडियो फ़ाइल चुनें (बिना लॉगिन अपलोड + प्रोसेसिंग)</p>
+        <small id="fileInfo">MP4, MOV, WebM · Chunked Upload + Remote URL Fallback</small>
         <input type="file" id="fileInput" accept="video/*" hidden />
       </div>
-      <div class="progress"><div class="bar" id="upBar"></div></div>
+      <div class="meter"><div class="fill" id="meterFill"></div></div>
 
-      <div class="grid2">
+      <div class="g2">
         <div>
-          <label for="uploadEndpoint">2. Upload Endpoint (HTTP POST / CDN / Worker)</label>
-          <input type="text" id="uploadEndpoint" placeholder="https://example.com/upload" />
+          <label for="remoteVideoUrl">2. Remote / CDN Video URL (वैकल्पिक सोर्स)</label>
+          <input type="text" id="remoteVideoUrl" placeholder="https://cdn.example.com/loop.mp4" oninput="rebuild()" />
         </div>
         <div>
-          <label for="relayWs">3. Relay / Ingést WebSocket URL (WSS)</label>
-          <input type="text" id="relayWs" placeholder="wss://relay.example.com/ingest" />
+          <label for="uploadTargets">3. Upload Endpoints (कॉमा से अलग, मल्टी-फ़ॉलबैक)</label>
+          <input type="text" id="uploadTargets" placeholder="https://up1.example.com/chunk, https://up2.example.com/upload" />
         </div>
       </div>
 
-      <div class="grid2">
+      <div class="g2">
         <div>
-          <label for="rtmpUrl">4. RTMP / RTMPS Server URL</label>
-          <input type="text" id="rtmpUrl" value="rtmps://a.rtmps.youtube.com/live2" oninput="buildAll()" />
+          <label for="relayTargets">4. Relay WebSocket / Bridge URLs (WSS)</label>
+          <input type="text" id="relayTargets" placeholder="wss://relay1.example.com/live, wss://relay2.example.com/live" />
         </div>
         <div>
-          <label for="streamKey">5. YouTube Stream Key</label>
-          <input type="password" id="streamKey" placeholder="वीडियो अपलोड के बाद Stream Key डालें..." oninput="buildAll()" />
+          <label for="rtmpUrl">5. YouTube RTMP / RTMPS URL</label>
+          <input type="text" id="rtmpUrl" value="rtmps://a.rtmps.youtube.com/live2" oninput="rebuild()" />
         </div>
       </div>
 
-      <div class="grid2">
+      <div class="g3">
         <div>
-          <label for="ratio">6. Output Format</label>
+          <label for="streamKey">6. YouTube Stream Key</label>
+          <input type="password" id="streamKey" placeholder="Stream Key..." oninput="rebuild()" />
+        </div>
+        <div>
+          <label for="ratio">7. Format</label>
           <select id="ratio" onchange="syncRatio()">
-            <option value="9:16" selected>9:16 Shorts Live (1080x1920)</option>
-            <option value="16:9">16:9 Horizontal (1920x1080)</option>
+            <option value="9:16" selected>9:16 Shorts (1080x1920)</option>
+            <option value="16:9">16:9 Live (1920x1080)</option>
           </select>
         </div>
         <div>
-          <label for="bitrate">7. Bitrate & FPS</label>
-          <select id="bitrate" onchange="buildAll()">
-            <option value="2500k" selected>2500k @ 30fps</option>
-            <option value="4500k">4500k @ 60fps</option>
-            <option value="1500k">1500k @ 30fps</option>
+          <label for="profile">8. Encode Profile</label>
+          <select id="profile" onchange="rebuild()">
+            <option value="2500k|30" selected>2500k @ 30fps</option>
+            <option value="4500k|60">4500k @ 60fps</option>
+            <option value="1500k|30">1500k @ 30fps</option>
           </select>
         </div>
       </div>
 
-      <div class="actions">
-        <button class="b-up" onclick="uploadVideo()">Upload Video</button>
-        <button class="b-go" onclick="startLiveLoop()">Start Live</button>
-        <button class="b-ws" onclick="connectSocket()">Connect WSS</button>
-        <button class="b-no" onclick="stopEngine()">Stop</button>
+      <div class="row">
+        <button class="b-up" onclick="runUploadPipeline()">Upload & Process</button>
+        <button class="b-ws" onclick="connectRelayPool()">Connect Relay</button>
+        <button class="b-go" onclick="goLive()">Start Live</button>
+        <button class="b-no" onclick="stopAll()">Stop</button>
       </div>
 
-      <div class="actions" style="grid-template-columns: repeat(3, 1fr); margin-top: 8px;">
-        <button class="b-sub" onclick="copyTab()">Copy Script</button>
-        <button class="b-sub" onclick="saveScript('sh')">Save .sh</button>
-        <button class="b-sub" onclick="saveScript('bat')">Save .bat</button>
+      <div class="row" style="grid-template-columns: repeat(4, 1fr); margin-top: 8px;">
+        <button class="b-sub" onclick="copyScript()">Copy Script</button>
+        <button class="b-sub" onclick="downloadFile('sh')">Export .sh</button>
+        <button class="b-sub" onclick="downloadFile('js')">Export Relay.js</button>
+        <button class="b-sub" onclick="downloadFile('yml')">Export Compose</button>
       </div>
 
       <div class="tabs">
-        <button class="tab on" id="t-ffmpeg" onclick="setTab('ffmpeg')">FFmpeg</button>
-        <button class="tab" id="t-relay" onclick="setTab('relay')">Relay Loop</button>
-        <button class="tab" id="t-worker" onclick="setTab('worker')">Cloud Worker</button>
+        <button class="tab on" id="tab-ffmpeg" onclick="setTab('ffmpeg')">FFmpeg Loop</button>
+        <button class="tab" id="tab-relay" onclick="setTab('relay')">Node Relay</button>
+        <button class="tab" id="tab-compose" onclick="setTab('compose')">Docker 24/7</button>
+        <button class="tab" id="tab-worker" onclick="setTab('worker')">CF/Edge Bridge</button>
       </div>
       <div class="code" id="codeBox"></div>
       <div class="logs" id="logBox"></div>
     </div>
 
     <div class="card">
-      <div class="top">
-        <div class="brand" style="font-size:1.05rem;color:#93c5fd;">Live Stream Monitor</div>
-        <div class="pill" id="upState">UPLOAD: 0%</div>
+      <div class="head">
+        <div class="title" style="font-size:1.05rem;color:#93c5fd;">Live Relay Monitor</div>
+        <div class="pill" id="pipeState">PIPE: IDLE</div>
       </div>
 
       <div class="stage-wrap">
@@ -295,51 +291,60 @@
           <video id="vid" playsinline muted loop crossorigin="anonymous" style="display:none;"></video>
           <canvas id="cvs" width="1080" height="1920"></canvas>
           <div class="hud-top">
-            <span class="chip live" id="liveTag">STANDBY</span>
-            <span class="chip" id="loopTag">LOOPS: 0</span>
+            <span class="chip live" id="liveChip">OFFLINE</span>
+            <span class="chip" id="loopChip">LOOPS: 0</span>
           </div>
           <div class="hud-bot">
-            <span id="dimTag">1080x1920</span>
-            <span id="clockTag">00:00</span>
-            <span id="wssTag">WSS: OFF</span>
+            <span id="dimChip">1080x1920</span>
+            <span id="timeChip">00:00</span>
+            <span id="relayChip">RELAY: 0</span>
           </div>
         </div>
       </div>
 
       <div class="kv">
-        <div>Uploaded URL: <span id="uploadedUrlVal">none</span></div>
-        <div>Key Status: <span id="keyVal">missing</span></div>
+        <div>Source: <span id="srcVal">none</span></div>
+        <div>Key State: <span id="keyVal">missing</span></div>
+        <div>Upload ID: <span id="jobVal">pending</span></div>
+        <div>Stream Mode: <span id="modeVal">standby</span></div>
       </div>
     </div>
   </div>
 
   <script>
-    const app = {
+    const S = {
       file: null,
-      fileName: "video.mp4",
+      fileName: "input.mp4",
       localUrl: null,
-      remoteUrl: "",
+      processedUrl: "",
+      uploadId: "",
       tab: "ffmpeg",
       raf: null,
       t0: 0,
       loops: 0,
-      ws: null,
-      mediaRecorder: null,
-      scripts: { ffmpeg: "", relay: "", worker: "" }
+      sockets: [],
+      recorder: null,
+      scripts: { ffmpeg: "", relay: "", compose: "", worker: "" }
     };
 
     const $ = (id) => document.getElementById(id);
 
-    function log(m) {
+    function log(msg) {
       const ts = new Date().toLocaleTimeString();
-      $("logBox").textContent += `[${ts}] ${m}\n`;
+      $("logBox").textContent += `[${ts}] ${msg}\n`;
       $("logBox").scrollTop = $("logBox").scrollHeight;
     }
 
+    function splitCsv(id) {
+      return $(id).value.split(",").map((x) => x.trim()).filter(Boolean);
+    }
+
     function dims() {
+      const [br, fpsStr] = $("profile").value.split("|");
+      const fps = Number(fpsStr) || 30;
       return $("ratio").value === "16:9"
-        ? { w: 1920, h: 1080, fps: $("bitrate").value.includes("60fps") ? 60 : 30, cls: "w16" }
-        : { w: 1080, h: 1920, fps: $("bitrate").value.includes("60fps") ? 60 : 30, cls: "" };
+        ? { w: 1920, h: 1080, br, fps, cls: "w16" }
+        : { w: 1080, h: 1920, br, fps, cls: "" };
     }
 
     function syncRatio() {
@@ -347,76 +352,103 @@
       $("stage").className = "stage " + d.cls;
       $("cvs").width = d.w;
       $("cvs").height = d.h;
-      $("dimTag").textContent = `${d.w}x${d.h}`;
-      buildAll();
+      $("dimChip").textContent = `${d.w}x${d.h}`;
+      rebuild();
     }
 
-    function buildAll() {
+    function rebuild() {
       const d = dims();
-      const br = $("bitrate").value.split(" ")[0];
       const rtmp = ($("rtmpUrl").value.trim() || "rtmps://a.rtmps.youtube.com/live2").replace(/\/+$/, "");
-      const key = $("streamKey").value.trim() || "<YOUR_STREAM_KEY>";
-      const src = app.remoteUrl || app.fileName;
+      const key = $("streamKey").value.trim() || "<STREAM_KEY>";
+      const src = S.processedUrl || $("remoteVideoUrl").value.trim() || S.fileName;
       const vf = `scale=${d.w}:${d.h}:force_original_aspect_ratio=decrease,pad=${d.w}:${d.h}:(ow-iw)/2:(oh-ih)/2,fps=${d.fps}`;
 
-      $("keyVal").textContent = $("streamKey").value.trim() ? "ready" : "missing";
+      $("keyVal").textContent = $("streamKey").value.trim() ? "attached" : "missing";
+      $("srcVal").textContent = src.slice(0, 28);
 
-      app.scripts.ffmpeg =
+      S.scripts.ffmpeg =
 `ffmpeg -re -stream_loop -1 -i "${src}" \\
   -vf "${vf}" \\
   -c:v libx264 -preset veryfast -tune zerolatency \\
-  -b:v ${br} -maxrate ${br} -bufsize 5000k \\
+  -b:v ${d.br} -maxrate ${d.br} -bufsize 5000k \\
   -pix_fmt yuv420p -g ${d.fps * 2} \\
   -c:a aac -b:a 128k -ar 44100 \\
   -f flv "${rtmp}/${key}"`;
 
-      app.scripts.relay =
-`#!/usr/bin/env bash
-set -euo pipefail
-SRC="${src}"
-TARGET="${rtmp}/${key}"
-while true; do
-  ffmpeg -re -stream_loop -1 -i "$SRC" -vf "${vf}" \\
-    -c:v libx264 -preset ultrafast -b:v ${br} -pix_fmt yuv420p -g ${d.fps * 2} \\
-    -c:a aac -b:a 128k -ar 44100 -f flv "$TARGET" || sleep 2
-done`;
-
-      app.scripts.worker =
-`// Node/Server RTMP Relay Bridge (accepts WS chunks or pulls uploaded video)
+      S.scripts.relay =
+`import WebSocket, { WebSocketServer } from "ws";
 import { spawn } from "node:child_process";
+
 const TARGET = process.env.YT_RTMP || "${rtmp}/${key}";
 const ff = spawn("ffmpeg", [
   "-re", "-stream_loop", "-1", "-i", "${src}",
   "-vf", "${vf}",
-  "-c:v", "libx264", "-preset", "veryfast", "-b:v", "${br}",
+  "-c:v", "libx264", "-preset", "ultrafast", "-b:v", "${d.br}",
   "-pix_fmt", "yuv420p", "-g", "${d.fps * 2}",
   "-c:a", "aac", "-b:a", "128k", "-f", "flv", TARGET
-], { stdio: "inherit" });
-ff.on("exit", (code) => console.log("Relay exited:", code));`;
+], { stdio: ["pipe", "inherit", "inherit"] });
 
-      $("codeBox").textContent = app.scripts[app.tab];
+const wss = new WebSocketServer({ port: Number(process.env.PORT || 8787) });
+wss.on("connection", (ws) => {
+  ws.on("message", (data, isBinary) => {
+    if (isBinary && ff.stdin.writable) ff.stdin.write(data);
+  });
+});`;
+
+      S.scripts.compose =
+`services:
+  autoloopx-relay:
+    image: jrottenberg/ffmpeg:6.0-alpine
+    restart: always
+    command: >
+      -re -stream_loop -1 -i "${src}"
+      -vf "${vf}"
+      -c:v libx264 -preset veryfast -b:v ${d.br}
+      -pix_fmt yuv420p -g ${d.fps * 2}
+      -c:a aac -b:a 128k -ar 44100
+      -f flv "${rtmp}/${key}"`;
+
+      S.scripts.worker =
+`export default {
+  async fetch(request, env) {
+    if (request.headers.get("Upgrade") !== "websocket") {
+      return new Response(JSON.stringify({ ok: true, target: "${rtmp}" }), { status: 200 });
+    }
+    const pair = new WebSocketPair();
+    const [client, server] = Object.values(pair);
+    server.accept();
+    server.addEventListener("message", (ev) => {
+      // Forward binary video chunks to upstream RTMP bridge
+      if (env.RELAY_WEBHOOK) fetch(env.RELAY_WEBHOOK, { method: "POST", body: ev.data }).catch(() => {});
+    });
+    return new Response(null, { status: 101, webSocket: client });
+  }
+};`;
+
+      $("codeBox").textContent = S.scripts[S.tab];
     }
 
     function setTab(t) {
-      app.tab = t;
-      ["ffmpeg", "relay", "worker"].forEach((k) => $("t-" + k).classList.toggle("on", k === t));
-      $("codeBox").textContent = app.scripts[t];
+      S.tab = t;
+      ["ffmpeg", "relay", "compose", "worker"].forEach((k) => $("tab-" + k).classList.toggle("on", k === t));
+      $("codeBox").textContent = S.scripts[t];
     }
 
     function handleFile(file) {
       if (!file) return;
-      app.file = file;
-      app.fileName = file.name;
-      app.remoteUrl = "";
-      $("uploadedUrlVal").textContent = "local-only";
-      if (app.localUrl) URL.revokeObjectURL(app.localUrl);
-      app.localUrl = URL.createObjectURL(file);
-      $("vid").src = app.localUrl;
+      S.file = file;
+      S.fileName = file.name;
+      S.processedUrl = "";
+      S.uploadId = "local-" + Date.now().toString(36);
+      $("jobVal").textContent = S.uploadId;
+      if (S.localUrl) URL.revokeObjectURL(S.localUrl);
+      S.localUrl = URL.createObjectURL(file);
+      $("vid").src = S.localUrl;
       $("fileInfo").textContent = `${file.name} (${(file.size / 1048576).toFixed(1)} MB)`;
-      app.loops = 0;
-      $("loopTag").textContent = "LOOPS: 0";
-      buildAll();
-      log(`Selected: ${file.name}`);
+      $("meterFill").style.width = "20%";
+      $("pipeState").textContent = "PIPE: STAGED";
+      rebuild();
+      log(`Staged ${file.name}`);
     }
 
     $("fileInput").addEventListener("change", (e) => handleFile(e.target.files[0]));
@@ -426,151 +458,107 @@ ff.on("exit", (code) => console.log("Relay exited:", code));`;
     dz.addEventListener("drop", (e) => handleFile(e.dataTransfer.files[0]));
 
     $("vid").addEventListener("ended", () => {
-      app.loops += 1;
-      $("loopTag").textContent = `LOOPS: ${app.loops}`;
+      S.loops += 1;
+      $("loopChip").textContent = `LOOPS: ${S.loops}`;
       $("vid").currentTime = 0;
       $("vid").play().catch(() => {});
     });
 
-    function uploadVideo() {
-      if (!app.file) {
-        log("पहले वीडियो सेलेक्ट करें।");
-        return;
-      }
-      const endpoint = $("uploadEndpoint").value.trim();
-      if (!endpoint) {
-        $("upBar").style.width = "100%";
-        $("upState").textContent = "LOCAL READY";
-        log("No upload endpoint set; video staged locally without login.");
-        return;
-      }
-      const xhr = new XMLHttpRequest();
-      const fd = new FormData();
-      fd.append("file", app.file, app.file.name);
-      xhr.upload.onprogress = (e) => {
-        if (!e.lengthComputable) return;
-        const pct = Math.round((e.loaded / e.total) * 100);
-        $("upBar").style.width = pct + "%";
-        $("upState").textContent = `UPLOAD: ${pct}%`;
-      };
-      xhr.onload = () => {
+    async function postChunksToEndpoint(endpoint, file) {
+      const chunkSize = 2 * 1024 * 1024;
+      const total = Math.max(1, Math.ceil(file.size / chunkSize));
+      const uploadId = "up_" + Math.random().toString(36).slice(2, 10);
+      let finalUrl = "";
+
+      for (let i = 0; i < total; i++) {
+        const slice = file.slice(i * chunkSize, Math.min(file.size, (i + 1) * chunkSize));
+        const fd = new FormData();
+        fd.append("uploadId", uploadId);
+        fd.append("index", String(i));
+        fd.append("total", String(total));
+        fd.append("file", slice, file.name);
+        const resp = await fetch(endpoint, { method: "POST", body: fd });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         try {
-          const res = JSON.parse(xhr.responseText || "{}");
-          app.remoteUrl = res.url || endpoint;
-        } catch (_) {
-          app.remoteUrl = endpoint;
+          const json = await resp.json();
+          if (json.url || json.streamUrl) finalUrl = json.url || json.streamUrl;
+        } catch (_) {}
+        $("meterFill").style.width = Math.round(((i + 1) / total) * 100) + "%";
+      }
+      return { uploadId, finalUrl: finalUrl || endpoint };
+    }
+
+    async function runUploadPipeline() {
+      const remoteUrl = $("remoteVideoUrl").value.trim();
+      if (!S.file && remoteUrl) {
+        S.processedUrl = remoteUrl;
+        S.uploadId = "remote-" + Date.now().toString(36);
+        $("jobVal").textContent = S.uploadId;
+        $("meterFill").style.width = "100%";
+        $("pipeState").textContent = "PIPE: REMOTE OK";
+        rebuild();
+        log(`Using remote video source: ${remoteUrl}`);
+        return;
+      }
+      if (!S.file) {
+        log("पहले वीडियो चुनें या Remote URL डालें।");
+        return;
+      }
+
+      const targets = splitCsv("uploadTargets");
+      $("pipeState").textContent = "PIPE: PROCESSING";
+      if (!targets.length) {
+        $("meterFill").style.width = "100%";
+        $("pipeState").textContent = "PIPE: LOCAL READY";
+        log("No upload target configured; local processing complete.");
+        return;
+      }
+
+      for (const ep of targets) {
+        try {
+          log(`Uploading chunks -> ${ep}`);
+          const res = await postChunksToEndpoint(ep, S.file);
+          S.uploadId = res.uploadId;
+          S.processedUrl = res.finalUrl;
+          $("jobVal").textContent = S.uploadId;
+          $("pipeState").textContent = "PIPE: UPLOADED";
+          rebuild();
+          log(`Processed & uploaded via ${ep}`);
+          return;
+        } catch (err) {
+          log(`Fallback from ${ep}: ${err.message}`);
         }
-        $("uploadedUrlVal").textContent = app.remoteUrl;
-        $("upBar").style.width = "100%";
-        $("upState").textContent = "UPLOADED";
-        buildAll();
-        log(`Uploaded: ${app.remoteUrl}`);
-      };
-      xhr.onerror = () => {
-        $("upState").textContent = "UPLOAD ERR";
-        log("Upload failed (CORS/endpoint check).");
-      };
-      xhr.open("POST", endpoint);
-      xhr.send(fd);
+      }
+      $("pipeState").textContent = "PIPE: LOCAL FALLBACK";
+      log("All remote endpoints failed; local loop remains ready.");
     }
 
-    function renderLoop() {
-      const c = $("cvs");
-      const ctx = c.getContext("2d");
-      const v = $("vid");
-      ctx.fillStyle = "#000";
-      ctx.fillRect(0, 0, c.width, c.height);
-      if (v.readyState >= 2 && v.videoWidth && v.videoHeight) {
-        const s = Math.min(c.width / v.videoWidth, c.height / v.videoHeight);
-        const dw = v.videoWidth * s;
-        const dh = v.videoHeight * s;
-        ctx.drawImage(v, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
-      }
-      if (app.t0) {
-        const sec = Math.floor((Date.now() - app.t0) / 1000);
-        $("clockTag").textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
-      }
-      app.raf = requestAnimationFrame(renderLoop);
-    }
-
-    function connectSocket() {
-      const url = $("relayWs").value.trim();
-      if (!url) {
-        log("WSS URL खाली है।");
+    function connectRelayPool() {
+      const urls = splitCsv("relayTargets");
+      if (!urls.length) {
+        log("Relay WSS URL खाली है।");
         return;
       }
-      try {
-        if (app.ws) app.ws.close();
-        app.ws = new WebSocket(url);
-        app.ws.binaryType = "arraybuffer";
-        app.ws.onopen = () => {
-          $("wssTag").textContent = "WSS: ON";
-          app.ws.send(JSON.stringify({
-            event: "init_live",
-            file: app.fileName,
-            uploadedUrl: app.remoteUrl,
-            rtmp: $("rtmpUrl").value.trim(),
-            streamKey: $("streamKey").value.trim(),
-            ratio: $("ratio").value
-          }));
-          log("WSS connected & stream config sent.");
-        };
-        app.ws.onclose = () => { $("wssTag").textContent = "WSS: OFF"; };
-        app.ws.onerror = () => { $("wssTag").textContent = "WSS: ERR"; log("WSS error."); };
-      } catch (e) {
-        log("WSS init error: " + e.message);
-      }
-    }
+      S.sockets.forEach((ws) => { try { ws.close(); } catch (_) {} });
+      S.sockets = [];
 
-    function startLiveLoop() {
-      if (!app.localUrl) {
-        log("पहले वीडियो अपलोड/सेलेक्ट करें।");
-        return;
-      }
-      app.t0 = Date.now();
-      $("vid").play().catch(() => {});
-      if (!app.raf) renderLoop();
-
-      if (app.ws && app.ws.readyState === WebSocket.OPEN && $("cvs").captureStream) {
-        const stream = $("cvs").captureStream(dims().fps);
-        const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp8") ? "video/webm;codecs=vp8" : "video/webm";
-        app.mediaRecorder = new MediaRecorder(stream, { mimeType: mime });
-        app.mediaRecorder.ondataavailable = (ev) => {
-          if (ev.data && ev.data.size > 0 && app.ws && app.ws.readyState === WebSocket.OPEN) {
-            app.ws.send(ev.data);
-          }
-        };
-        app.mediaRecorder.start(1000);
-        log("Streaming canvas chunks to WSS relay.");
-      }
-
-      const hasKey = Boolean($("streamKey").value.trim());
-      $("liveTag").textContent = hasKey ? "LIVE READY" : "LOOPING";
-      $("statusPill").textContent = hasKey ? "KEY ATTACHED" : "LOOP ACTIVE";
-      buildAll();
-      log(hasKey ? "Live loop started with Stream Key." : "Loop started; add Stream Key for relay command.");
-    }
-
-    function stopEngine() {
-      if (app.mediaRecorder && app.mediaRecorder.state !== "inactive") app.mediaRecorder.stop();
-      if (app.raf) { cancelAnimationFrame(app.raf); app.raf = null; }
-      $("vid").pause();
-      if (app.ws) { try { app.ws.close(); } catch (_) {} app.ws = null; }
-      $("liveTag").textContent = "STOPPED";
-      $("statusPill").textContent = "STOPPED";
-      $("wssTag").textContent = "WSS: OFF";
-      log("Stopped.");
-    }
-
-    function copyTab() {
-      navigator.clipboard.writeText(app.scripts[app.tab] || "").then(() => log(`Copied ${app.tab}.`));
-    }
-
-    function saveScript(ext) {
-      const txt = ext === "bat"
-        ? `@echo off\r\n${app.scripts.ffmpeg.replace(/\\\r?\n/g, " ")}\r\npause\r\n`
-        : app.scripts.relay;
-      const b = new Blob([txt], { type: "text/plain;charset=utf-8" });
-      const u = URL.createObjectURL(b);
-      const a = document.createElement("a");
-      
+      urls.forEach((url) => {
+        try {
+          const ws = new WebSocket(url);
+          ws.binaryType = "arraybuffer";
+          ws.onopen = () => {
+            ws.send(JSON.stringify({
+              type: "session_init",
+              uploadId: S.uploadId,
+              source: S.processedUrl || S.fileName,
+              rtmp: $("rtmpUrl").value.trim(),
+              streamKey: $("streamKey").value.trim(),
+              ratio: $("ratio").value
+            }));
+            updateRelayCount();
+            log(`Relay open: ${url}`);
+          };
+          ws.onclose = () => updateRelayCount();
+          ws.onerror = () => log(`Relay error: ${url}`);
+          S.sockets.push(ws);
+        } ca
