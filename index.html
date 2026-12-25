@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoopDrop - Auto Loop Player</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body {
+      background: #0d0f14;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px;
+    }
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: #161a23;
+      border: 1px solid #262c3a;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    h1 { font-size: 1.3rem; margin-bottom: 12px; color: #4ade80; text-align: center; }
+    label { font-size: 0.85rem; color: #9ca3af; display: block; margin-top: 10px; margin-bottom: 4px; }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #333c4d;
+      background: #0d0f14;
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: #4ade80; }
+    .row { display: flex; gap: 8px; margin-top: 12px; }
+    button {
+      flex: 1;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-play { background: #22c55e; color: #06210f; }
+    .btn-stop { background: #ef4444; color: #fff; }
+    .player-box {
+      margin-top: 16px;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #262c3a;
+    }
+    video, iframe { width: 100%; height: 100%; border: 0; object-fit: contain; }
+    .status { font-size: 0.8rem; color: #9ca3af; text-align: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>LoopDrop</h1>
+
+    <label for="videoUrl">1. Video / Loop Link (MP4 ya YouTube Link)</label>
+    <input type="text" id="videoUrl" placeholder="Yahan link paste karein..." />
+
+    <label for="pinCode">2. Chrome se copy ki gayi Pin / Token / Embed Code</label>
+    <textarea id="pinCode" rows="2" placeholder="Yahan pin, token, ya iframe code paste karein..."></textarea>
+
+    <div class="row">
+      <button class="btn-play" onclick="startLoop()">Start Loop</button>
+      <button class="btn-stop" onclick="stopLoop()">Stop</button>
+    </div>
+
+    <div class="player-box" id="playerBox">
+      <span style="color:#6b7280;font-size:0.85rem;">Video yahan automatic loop mein chalegi</span>
+    </div>
+    <div class="status" id="status">Taiyar hai.</div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- YAHAN APNI EXTRA HTML / DESIGN CODING DALEIN -->
+  <!-- ============================================ -->
+
+  <script>
+    function extractYouTubeId(url) {
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const match = url.match(regExp);
+      return match ? match[1] : null;
+    }
+
+    function startLoop() {
+      const urlInput = document.getElementById('videoUrl').value.trim();
+      const pinInput = document.getElementById('pinCode').value.trim();
+      const box = document.getElementById('playerBox');
+      const status = document.getElementById('status');
+
+      if (!urlInput && !pinInput) {
+        status.textContent = "Kripya link ya Pin/Embed code daalein.";
+        return;
+      }
+
+      if (pinInput.includes('<iframe')) {
+        box.innerHTML = pinInput;
+        status.textContent = "Embed mode chalu.";
+        return;
+      }
+
+      const ytId = extractYouTubeId(urlInput);
+      if (ytId) {
+        const extraPin = pinInput ? `&pin=${encodeURIComponent(pinInput)}` : '';
+        box.innerHTML = `<iframe
+          src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&rel=0${extraPin}"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen></iframe>`;
+        status.textContent = "YouTube auto-loop chalu hai.";
+        return;
+      }
+
+      let finalUrl = urlInput;
+      if (pinInput) {
+        finalUrl += (finalUrl.includes('?') ? '&' : '?') + `pin=${encodeURIComponent(pinInput)}`;
+      }
+
+      box.innerHTML = `<video src="${finalUrl}" autoplay loop muted playsinline controls></video>`;
+      const vid = box.querySelector('video');
+      vid.play().catch(() => {
+        status.textContent = "Autoplay ke liye play button dabayein.";
+      });
+      status.textContent = "Direct video auto-loop chalu hai.";
+    }
+
+    function stopLoop() {
+      document.getElementById('playerBox').innerHTML =
+        '<span style="color:#6b7280;font-size:0.85rem;">Video ruk gayi hai.</span>';
+      document.getElementById('status').textContent = "Roka gaya.";
+    }
+
+    // ============================================
+    // YAHAN APNI EXTRA JAVASCRIPT CODING DALEIN
+    // ============================================
+  </script>
+</body>
+</html>
